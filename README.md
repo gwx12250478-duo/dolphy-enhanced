@@ -109,8 +109,10 @@ Release builds are signed with the debug key by default — replace
 
 The repository also includes an installable, offline-capable web companion at
 [`docs/pwa/`](docs/pwa/). It provides the NFC/RFID reference catalog and a
-device-local secure password generator. It cannot access iPhone NFC, Bluetooth,
-infrared, USB, or Android-only features.
+device-local secure password generator. The complete 90-card catalog has
+Chinese names, descriptions, and field values while retaining standard and
+product identifiers. It cannot access iPhone NFC, Bluetooth, infrared, USB, or
+Android-only features.
 
 The `Deploy web edition` GitHub Actions workflow publishes the companion and
 project docs to GitHub Pages. To build the Pages site locally, run

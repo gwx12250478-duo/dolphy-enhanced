@@ -1,10 +1,11 @@
-const CACHE_NAME = "dolphy-web-v2";
+const CACHE_NAME = "dolphy-web-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
+  "./cards.zh.json",
   "../assets/dolphy-icon.png",
   "./data/cards.json"
 ];

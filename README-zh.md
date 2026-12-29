@@ -29,6 +29,7 @@
 
 仓库还包含一个可添加到主屏幕、支持离线使用的网页伴侣
 [`docs/pwa/`](docs/pwa/)，提供 NFC/RFID 卡片资料查询和仅在本机运行的安全密码生成器。
+90 张卡片的名称、说明和字段内容均提供中文翻译，同时保留标准编号和产品型号。
 它不能访问 iPhone NFC、蓝牙、红外、USB 或 Android 专属功能。
 
 `Deploy web edition` GitHub Actions 工作流会将网页伴侣和项目文档发布到 GitHub Pages。

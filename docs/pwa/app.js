@@ -29,7 +29,7 @@ const translations = {
   }
 };
 
-const state = { language: "zh", cards: [], category: "" };
+const state = { language: "zh", cards: [], cardTranslations: null, category: "" };
 const byId = (id) => document.getElementById(id);
 const text = (key) => translations[state.language][key] ?? translations.zh[key] ?? key;
 
@@ -57,8 +57,27 @@ function translatedCategory(category) {
   return translations[state.language].categories[category] ?? category;
 }
 
+function localizedCard(card) {
+  if (state.language !== "zh" || !state.cardTranslations) return card;
+  const translated = state.cardTranslations.cards[card.id] ?? [];
+  const fields = state.cardTranslations.fields;
+  return {
+    ...card,
+    name: translated[0] ?? card.name,
+    notes: translated[1] ?? card.notes,
+    standard: fields.standard[card.standard] ?? card.standard,
+    freq: fields.freq[card.freq] ?? card.freq,
+    memory: fields.memory[card.memory] ?? card.memory,
+    security: fields.security[card.security] ?? card.security
+  };
+}
+
 function searchableValues(card) {
-  return [card.name, card.category, card.standard, card.freq, card.memory, card.security, card.atqa, card.sak, card.aid, card.notes]
+  const localized = localizedCard(card);
+  return [
+    card.name, card.category, card.standard, card.freq, card.memory, card.security, card.atqa, card.sak, card.aid, card.notes,
+    localized.name, translatedCategory(card.category), localized.standard, localized.freq, localized.memory, localized.security, localized.notes
+  ]
     .filter(Boolean).join(" ").toLocaleLowerCase();
 }
 
@@ -95,6 +114,7 @@ function makeTechnicalField(label, value) {
 }
 
 function makeCard(card) {
+  card = localizedCard(card);
   const details = document.createElement("details");
   details.className = "card-item";
   const summary = document.createElement("summary");
@@ -203,11 +223,17 @@ function initNavigation() {
 
 async function loadCards() {
   try {
-    const response = await fetch("./data/cards.json");
+    const [response, translationResponse] = await Promise.all([
+      fetch("./data/cards.json"),
+      fetch("./cards.zh.json")
+    ]);
     if (!response.ok) throw new Error(`Card data request failed: ${response.status}`);
-    const file = await response.json();
+    if (!translationResponse.ok) throw new Error(`Chinese translations request failed: ${translationResponse.status}`);
+    const [file, translations] = await Promise.all([response.json(), translationResponse.json()]);
     if (!Array.isArray(file.cards)) throw new Error("Card data is missing its cards list");
+    if (!translations.cards || !translations.fields) throw new Error("Chinese card translations are incomplete");
     state.cards = file.cards;
+    state.cardTranslations = translations;
     renderCategories();
     renderCards();
     updateCount();
@@ -243,8 +269,6 @@ function initPasswordGenerator() {
 }
 
 function init() {
-  const savedLanguage = localStorage.getItem("dolphy-web-language");
-  if (savedLanguage === "en" || savedLanguage === "zh") state.language = savedLanguage;
   setLanguage(state.language);
   initNavigation();
   initPasswordGenerator();
@@ -263,7 +287,6 @@ function init() {
   });
   byId("language-toggle").addEventListener("click", () => {
     state.language = state.language === "zh" ? "en" : "zh";
-    localStorage.setItem("dolphy-web-language", state.language);
     setLanguage(state.language);
   });
   if ("serviceWorker" in navigator) {
