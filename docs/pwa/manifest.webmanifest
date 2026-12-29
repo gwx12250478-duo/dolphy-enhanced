@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Dolphy Enhanced Web",
+  "short_name": "Dolphy Web",
+  "description": "Offline NFC/RFID reference catalog and secure password generator",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8f3",
+  "theme_color": "#ff8a00",
+  "icons": [
+    {
+      "src": "../assets/dolphy-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

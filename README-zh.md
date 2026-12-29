@@ -25,6 +25,15 @@
 - **首次启动同意页**：仅限教育与授权目标，可在 设置 → 关于 中重新阅读。
 - **功能页搜索**、新的自适应图标、应用名“Dolphy Enhanced”。
 
+## iPhone 网页伴侣
+
+仓库还包含一个可添加到主屏幕、支持离线使用的网页伴侣
+[`docs/pwa/`](docs/pwa/)，提供 NFC/RFID 卡片资料查询和仅在本机运行的安全密码生成器。
+它不能访问 iPhone NFC、蓝牙、红外、USB 或 Android 专属功能。
+
+`Deploy web edition` GitHub Actions 工作流会将网页伴侣和项目文档发布到 GitHub Pages。
+如需本地构建 Pages 文件，可运行 `python3 tools/pwa/build.py --output _site`。
+
 ## 编译
 
 ```bash

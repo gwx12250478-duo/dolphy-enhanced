@@ -12,6 +12,7 @@
 .cxx/
 **/app/.cxx/
 /plugin-test-suite/
+/_site/
 
 # release artifacts
 *.apk

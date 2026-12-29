@@ -381,6 +381,8 @@ h1 { max-width: 780px; margin: 0; font-size: clamp(50px, 6.5vw, 88px); line-heig
   .top-nav { gap: 2px; padding: 3px; border-radius: 18px; }
   .nav-item { min-height: 42px; padding: 0 11px; border-radius: 15px; font-size: 12px; }
   .nav-item .material-symbols-rounded { font-size: 19px; }
+  .top-nav .nav-item:nth-child(3) { padding-inline: 9px; }
+  .top-nav .nav-item:nth-child(3) span:last-child { display: none; }
   .language-button { min-width: 48px; height: 44px; padding: 0 9px; border-radius: 16px; }
   .language-button .material-symbols-rounded { display: none; }
   h1 { font-size: clamp(46px, 15vw, 68px); }

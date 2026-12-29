@@ -105,6 +105,17 @@ use a local Gradle 8.11+ (`gradle :app:assembleDebug`).
 Release builds are signed with the debug key by default — replace
 `signingConfigs` before publishing.
 
+## iPhone web companion
+
+The repository also includes an installable, offline-capable web companion at
+[`docs/pwa/`](docs/pwa/). It provides the NFC/RFID reference catalog and a
+device-local secure password generator. It cannot access iPhone NFC, Bluetooth,
+infrared, USB, or Android-only features.
+
+The `Deploy web edition` GitHub Actions workflow publishes the companion and
+project docs to GitHub Pages. To build the Pages site locally, run
+`python3 tools/pwa/build.py --output _site`.
+
 ## Project layout
 
 ```
@@ -112,8 +123,8 @@ app/src/main/java/com/droid/dolphy/     Kotlin sources (Compose UI + engines)
 app/src/main/assets/                    IR database, BLE payloads, wordlists, NFC cards
 app/src/main/res/values/                English strings (default)
 app/src/main/res/values-<lang>/         Translations
-tools/                                  i18n pipeline + module scaffolder
-docs/                                   Module guide, changelog, roadmap
+tools/                                  i18n, PWA build + module scaffolder
+docs/                                   Project site, PWA, module guide, roadmap
 plugin-examples/                        .dolphyplugin samples
 ```
 

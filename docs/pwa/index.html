@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff8a00">
+  <meta name="description" content="Dolphy Enhanced reference tools for iPhone: an offline NFC/RFID card catalog and secure password generator.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dolphy Web">
+  <link rel="icon" type="image/png" href="../assets/dolphy-icon.png">
+  <link rel="apple-touch-icon" href="../assets/dolphy-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Dolphy Web · iPhone</title>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="Dolphy Web home">
+      <img src="../assets/dolphy-icon.png" alt="" width="42" height="42">
+      <span>Dolphy <small>Web</small></span>
+    </a>
+    <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language">EN</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">iPhone-friendly reference tools</p>
+      <h1 data-i18n="title">Dolphy, in your pocket.</h1>
+      <p class="hero-copy" data-i18n="lead">Look up NFC/RFID card standards and generate a strong password. Add this page to your Home Screen and keep it available offline.</p>
+      <div class="support-note" role="note">
+        <strong data-i18n="limitsTitle">Web edition limits</strong>
+        <span data-i18n="limitsBody">This is a reference companion, not the Android app. iPhone Safari cannot use this page to scan NFC cards, control Bluetooth/IR/USB hardware, or run Android plugins.</span>
+      </div>
+    </section>
+
+    <nav class="view-tabs" aria-label="Tools">
+      <button class="view-tab is-active" type="button" data-view="catalog" aria-current="page">
+        <span aria-hidden="true">▤</span><span data-i18n="catalogTab">Card catalog</span>
+      </button>
+      <button class="view-tab" type="button" data-view="password">
+        <span aria-hidden="true">✳</span><span data-i18n="passwordTab">Password</span>
+      </button>
+      <button class="view-tab" type="button" data-view="install">
+        <span aria-hidden="true">＋</span><span data-i18n="installTab">Add to Home Screen</span>
+      </button>
+    </nav>
+
+    <section id="catalog-view" class="panel is-active" data-panel="catalog" aria-labelledby="catalog-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="reference">Reference database</p>
+          <h2 id="catalog-heading" data-i18n="catalogTitle">NFC / RFID card catalog</h2>
+        </div>
+        <span id="result-count" class="result-count" aria-live="polite"></span>
+      </div>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="card-search" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Search name, standard, ATQA, SAK, AID…">
+        <button id="clear-search" type="button" class="clear-search" aria-label="Clear search" hidden>×</button>
+      </label>
+      <div id="category-filters" class="category-filters" aria-label="Filter by category"></div>
+      <div id="card-list" class="card-list" aria-live="polite">
+        <p class="loading" data-i18n="loading">Loading card catalog…</p>
+      </div>
+    </section>
+
+    <section id="password-view" class="panel" data-panel="password" aria-labelledby="password-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="offlineTool">Offline tool</p>
+          <h2 id="password-heading" data-i18n="passwordTitle">Secure password generator</h2>
+        </div>
+      </div>
+      <p class="panel-copy" data-i18n="passwordDescription">Generate a random password on this device. It is not uploaded or saved by this page.</p>
+      <label class="length-control" for="password-length">
+        <span data-i18n="lengthLabel">Length</span>
+        <select id="password-length">
+          <option value="16">16</option>
+          <option value="20" selected>20</option>
+          <option value="24">24</option>
+        </select>
+      </label>
+      <button id="generate-password" class="primary-button" type="button" data-i18n="generate">Generate password</button>
+      <div class="password-output">
+        <output id="password-result" aria-live="polite" data-i18n="passwordPlaceholder">Tap “Generate password”</output>
+        <button id="copy-password" class="copy-button" type="button" disabled data-i18n="copy">Copy</button>
+      </div>
+      <p id="password-status" class="status-message" role="status"></p>
+    </section>
+
+    <section id="install-view" class="panel" data-panel="install" aria-labelledby="install-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="offlineReady">Installable web app</p>
+          <h2 id="install-heading" data-i18n="installTitle">Add Dolphy Web to your iPhone</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><span>1</span><div><strong data-i18n="stepOneTitle">Open this page in Safari</strong><p data-i18n="stepOneBody">Use Safari on your iPhone; other browsers may not offer the Home Screen option.</p></div></li>
+        <li><span>2</span><div><strong data-i18n="stepTwoTitle">Tap Share</strong><p data-i18n="stepTwoBody">Tap the Share button at the bottom of the screen.</p></div></li>
+        <li><span>3</span><div><strong data-i18n="stepThreeTitle">Choose “Add to Home Screen”</strong><p data-i18n="stepThreeBody">Confirm the name, then tap Add. The catalog and generator will also work offline after the first visit.</p></div></li>
+      </ol>
+      <p class="source-note"><span data-i18n="sourceLabel">Data source:</span> <a href="https://github.com/cameleonnbss/dolphy-enhanced" target="_blank" rel="noopener noreferrer">cameleonnbss/dolphy-enhanced</a></p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span data-i18n="footerNote">For reference and authorized research only. No hardware access.</span>
+    <a href="../">Dolphy Enhanced</a>
+  </footer>
+</body>
+</html>
