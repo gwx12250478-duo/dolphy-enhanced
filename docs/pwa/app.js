@@ -10,7 +10,7 @@ const translations = {
     offlineReady: "可安装网页应用", installTitle: "将 Dolphy Web 添加到 iPhone", stepOneTitle: "使用 Safari 打开本页", stepOneBody: "请在 iPhone 上使用 Safari；其他浏览器可能不显示添加到主屏幕选项。",
     stepTwoTitle: "点击“分享”", stepTwoBody: "点击屏幕底部的分享按钮。", stepThreeTitle: "选择“添加到主屏幕”", stepThreeBody: "确认名称后点击“添加”。首次访问后，目录和密码生成器也可离线使用。",
     sourceLabel: "数据来源：", footerNote: "仅供资料查询及获授权的研究使用。不访问硬件。",
-    categories: { storage: "存储卡", transit: "交通卡", payment: "支付", access: "门禁", identification: "身份识别", tag: "标签", other: "其他" },
+    categories: { storage: "存储卡", transit: "交通卡", payment: "支付", access: "门禁", identity: "身份识别", secure: "安全型卡片", tag: "标签", other: "其他" },
     fields: { standard: "标准", frequency: "频率", memory: "容量", security: "安全性", atqa: "ATQA", sak: "SAK", aid: "AID" }
   },
   en: {
@@ -24,7 +24,7 @@ const translations = {
     offlineReady: "Installable web app", installTitle: "Add Dolphy Web to your iPhone", stepOneTitle: "Open this page in Safari", stepOneBody: "Use Safari on your iPhone; other browsers may not offer the Home Screen option.",
     stepTwoTitle: "Tap Share", stepTwoBody: "Tap the Share button at the bottom of the screen.", stepThreeTitle: "Choose “Add to Home Screen”", stepThreeBody: "Confirm the name, then tap Add. The catalog and generator will also work offline after the first visit.",
     sourceLabel: "Data source:", footerNote: "For reference and authorized research only. No hardware access.",
-    categories: { storage: "Storage", transit: "Transit", payment: "Payment", access: "Access", identification: "Identification", tag: "Tag", other: "Other" },
+    categories: { storage: "Storage", transit: "Transit", payment: "Payment", access: "Access", identity: "Identity", secure: "Secure", tag: "Tag", other: "Other" },
     fields: { standard: "Standard", frequency: "Frequency", memory: "Memory", security: "Security", atqa: "ATQA", sak: "SAK", aid: "AID" }
   }
 };
@@ -43,8 +43,8 @@ function setLanguage(language) {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
     element.placeholder = text(element.dataset.i18nPlaceholder);
   });
-  byId("language-toggle").textContent = language === "zh" ? "EN" : "中文";
-  byId("language-toggle").setAttribute("aria-label", language === "zh" ? "Switch to English" : "切换到中文");
+  byId("language-toggle").textContent = language === "zh" ? "中文" : "EN";
+  byId("language-toggle").setAttribute("aria-label", language === "zh" ? "切换到英文" : "Switch to Chinese");
   byId("clear-search").setAttribute("aria-label", language === "zh" ? "清除搜索" : "Clear search");
   byId("category-filters").setAttribute("aria-label", language === "zh" ? "按类别筛选" : "Filter by category");
   document.querySelector(".view-tabs").setAttribute("aria-label", language === "zh" ? "工具" : "Tools");
