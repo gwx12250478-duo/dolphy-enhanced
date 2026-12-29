@@ -16,7 +16,7 @@ def build(output: Path) -> int:
     docs = DOCS.resolve()
     target = output.resolve()
     root = ROOT.resolve()
-    if target == root or root in target.parents or docs == target or docs in target.parents:
+    if target == root or target in root.parents or docs == target or docs in target.parents:
         raise ValueError("Output must not overwrite the repository or docs source")
 
     catalog = json.loads(CARD_DATA.read_text(encoding="utf-8"))
